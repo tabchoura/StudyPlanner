@@ -1,11 +1,16 @@
 {
-  "outputDirectory": "public",
+  "buildCommand": "mkdir -p vercel-static && cp -r public/. vercel-static/ && find vercel-static -type f -name '*.php' -delete",
+  "outputDirectory": "vercel-static",
   "functions": {
     "api/index.php": {
       "runtime": "vercel-php@0.6.2"
     }
   },
   "routes": [
+    {
+      "src": "/",
+      "dest": "/api/index.php"
+    },
     {
       "src": "/index\\.php",
       "dest": "/api/index.php"
