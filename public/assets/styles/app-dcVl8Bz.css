@@ -1,0 +1,408 @@
+
+/* ==========================================
+   22. PLANNING STATIQUE
+========================================== */
+
+.demo-session {
+    cursor: default;
+}
+
+.demo-session-icon {
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.demo-session-icon.is-completed {
+    background: #ECE3F8;
+    color: #805FC2;
+}
+
+.demo-session-icon.is-planned {
+    background: #F3F0F7;
+    color: #79688E;
+}
+
+.is-completed + .demo-session-info .demo-status {
+    color: #526B45;
+}
+
+.demo-subject {
+    text-decoration: none;
+}
+
+.demo-progress-value {
+    width: 50%;
+    transition: none;
+}
+
+.hero-progress-value {
+    width: 75%;
+    animation: none;
+}
+
+
+/* ==========================================
+   23. PAGE DE CONNEXION
+========================================== */
+
+.login-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 15px;
+}
+
+.login-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 570px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(80, 50, 140, 0.09);
+}
+
+
+/* ==========================================
+   24. PARTIE GAUCHE - ILLUSTRATION
+========================================== */
+
+.login-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: #ECE3F8;
+    text-align: center;
+}
+
+.login-visual-label {
+    color: var(--primary-dark);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.login-illustration {
+    width: 100%;
+    max-width: 340px;
+    animation: float-planner 5s ease-in-out infinite;
+}
+
+.login-illustration svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.login-star {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+.login-visual h2 {
+    max-width: 350px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--dark);
+    margin: 20px 0 10px;
+}
+
+.login-quote {
+    font-family: 'Caveat', cursive;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin: 5px 0;
+}
+
+
+/* ==========================================
+   25. PARTIE DROITE - FORMULAIRE
+========================================== */
+
+.login-form-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 55px;
+    min-width: 0;
+    background: white;
+}
+
+.login-welcome {
+    display: block;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    margin-bottom: 15px;
+}
+
+.login-form-panel h1 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--dark);
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.2;
+    margin: 0 0 15px;
+}
+
+.login-description {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 0 30px;
+}
+
+
+/* ==========================================
+   26. CHAMPS DE CONNEXION
+========================================== */
+
+.login-form label {
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.login-input-wrapper {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.login-input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9275D1;
+    pointer-events: none;
+}
+
+.login-form .login-input-wrapper input {
+    width: 100%;
+    min-height: 50px;
+    padding: 14px 16px 14px 45px;
+    margin: 0;
+    background: #FAF9FD;
+    border: 1px solid #DED6EB;
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    color: var(--dark);
+    transition: 0.25s ease;
+}
+
+.login-form .login-input-wrapper input::placeholder {
+    color: #887D94;
+}
+
+.login-form .login-input-wrapper input:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px var(--lavender);
+}
+
+.login-form .password-container input {
+    padding-right: 50px;
+}
+
+.login-form .toggle-password {
+    right: 12px;
+    font-size: 19px;
+}
+
+.login-form input[type="hidden"] {
+    display: none;
+}
+
+
+/* ==========================================
+   27. BOUTON DE CONNEXION
+========================================== */
+
+.login-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 50px;
+    background: var(--primary);
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    margin-top: 8px;
+    box-shadow: 0 6px 18px rgba(128, 95, 194, 0.18);
+    transition: 0.25s ease;
+}
+
+.login-submit:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 9px 25px rgba(128, 95, 194, 0.25);
+}
+
+
+/* ==========================================
+   28. LIEN VERS L'INSCRIPTION
+========================================== */
+
+.login-register-link {
+    color: var(--muted);
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 25px 0 0;
+}
+
+.login-register-link a {
+    color: var(--primary-dark);
+    text-decoration: none;
+    font-weight: 800;
+    margin-left: 4px;
+}
+
+.login-register-link a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   29. MESSAGE D'ERREUR
+========================================== */
+
+.login-form-panel .flash-error {
+    padding: 14px;
+    margin: 0 0 20px;
+    border-radius: 12px;
+    border: 1px solid #FECACA;
+    background: #FFF0F0;
+    color: #B91C1C;
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   30. RESPONSIVE - TABLETTES
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .login-page {
+        margin: 20px auto;
+        padding: 5px;
+    }
+
+    .login-visual {
+        padding: 30px;
+    }
+
+    .login-form-panel {
+        padding: 35px;
+    }
+
+    .login-form-panel h1 {
+        font-size: 32px;
+    }
+
+    .login-visual h2 {
+        font-size: 21px;
+    }
+
+}
+
+
+/* ==========================================
+   31. RESPONSIVE - TÉLÉPHONES
+========================================== */
+
+@media (max-width: 768px) {
+
+    .login-page {
+        max-width: 500px;
+        margin: 10px auto;
+        padding: 0;
+    }
+
+    .login-layout {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        border-radius: 24px;
+    }
+
+    .login-visual {
+        padding: 25px 20px;
+    }
+
+    .login-illustration {
+        max-width: 200px;
+    }
+
+    .login-visual h2 {
+        font-size: 19px;
+        margin-top: 10px;
+    }
+
+    .login-visual-label {
+        font-size: 10px;
+        margin-bottom: 5px;
+    }
+
+    .login-quote {
+        font-size: 23px;
+    }
+
+    .login-form-panel {
+        padding: 35px 25px;
+    }
+
+    .login-form-panel h1 {
+        font-size: 30px;
+    }
+
+    .login-description {
+        font-size: 14px;
+    }
+
+    .login-welcome {
+        font-size: 10px;
+    }
+
+}
+
+
+/* ==========================================
+   32. ACCESSIBILITÉ
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .login-illustration,
+    .login-star {
+        animation: none;
+    }
+
+    .login-submit {
+        transition: none;
+    }
+
+}

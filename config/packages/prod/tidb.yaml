@@ -1,0 +1,5 @@
+﻿doctrine:
+    dbal:
+        options:
+            !php/const 'PDO::MYSQL_ATTR_SSL_CA': '%kernel.project_dir%/config/certs/tidb-ca.pem'
+            !php/const 'PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT': true
