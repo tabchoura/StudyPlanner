@@ -1,0 +1,1318 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+
+<div class="home-page">
+
+    {# ========================================== #}
+    {# 1. SECTION PRINCIPALE                     #}
+    {# ========================================== #}
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                ✧ STUDY SMART, LIVE BETTER
+            </span>
+
+            <h1>
+                Tes études.<br>
+                Ton rythme.<br>
+                <span class="hero-highlight">
+                    Ta réussite.
+                </span>
+            </h1>
+
+            <p>
+                Organise tes matières, planifie tes révisions
+                et prépare tes examens.
+                Un espace pensé pour simplifier ta vie étudiante.
+            </p>
+
+            <div class="hero-actions">
+
+                {% if app.user %}
+
+                    <a href="{{ path('app_dashboard') }}"
+                       class="home-btn-primary">
+                        Accéder à mon espace →
+                    </a>
+
+                {% else %}
+
+                    <a href="{{ path('app_register') }}"
+                       class="home-btn-primary">
+                        Créer mon planning →
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+            <span class="hero-quote">
+                ♡ À ton rythme, un jour à la fois.
+            </span>
+
+        </div>
+
+
+        {# ILLUSTRATION DU CARNET #}
+
+        <div class="hero-visual">
+
+            <div class="planner-illustration">
+
+                <svg viewBox="0 0 400 320"
+                     role="img"
+                     aria-label="Carnet de révision pastel">
+
+                    <!-- Fond décoratif -->
+
+                    <ellipse cx="200" cy="155"
+                             rx="142" ry="140"
+                             fill="#E3D7F4"/>
+
+                    <!-- Carnet -->
+
+                    <g transform="rotate(-9 170 150)">
+
+                        <rect x="55" y="45"
+                              width="225" height="230"
+                              rx="16"
+                              fill="#B39BD9"/>
+
+                        <rect x="65" y="32"
+                              width="225" height="230"
+                              rx="14"
+                              fill="#FFFDF9"
+                              stroke="#CEC0DD"/>
+
+                        <!-- Spirales -->
+
+                        {% for i in 0..7 %}
+
+                            <rect x="54"
+                                  y="{{ 48 + i * 27 }}"
+                                  width="23"
+                                  height="7"
+                                  rx="3.5"
+                                  fill="#A89AB9"/>
+
+                        {% endfor %}
+
+                        <text x="178" y="65"
+                              text-anchor="middle"
+                              font-size="19"
+                              font-weight="bold"
+                              fill="#514264">
+                            My study plan
+                        </text>
+
+                        <!-- Jours de la semaine -->
+
+                        {% set days = ['L', 'M', 'M', 'J', 'V'] %}
+
+                        {% set colors = [
+                            '#E3ECD9',
+                            '#F6E0E6',
+                            '#ECE3F8',
+                            '#FAEDCA',
+                            '#E8EFF7'
+                        ] %}
+
+                        {% for day in days %}
+
+                            <rect x="{{ 87 + loop.index0 * 37 }}"
+                                  y="83"
+                                  width="31"
+                                  height="28"
+                                  rx="6"
+                                  fill="{{ colors[loop.index0] }}"/>
+
+                            <text x="{{ 102 + loop.index0 * 37 }}"
+                                  y="102"
+                                  text-anchor="middle"
+                                  font-size="13"
+                                  fill="#514264">
+                                {{ day }}
+                            </text>
+
+                        {% endfor %}
+
+                        <!-- Liste décorative -->
+
+                        {% for i in 0..3 %}
+
+                            <rect x="90"
+                                  y="{{ 129 + i * 29 }}"
+                                  width="17"
+                                  height="17"
+                                  rx="4"
+                                  fill="#ECE3F8"/>
+
+                            <path d="M94 {{ 137 + i * 29 }}
+                                     l4 4 l7 -10"
+                                  stroke="#805FC2"
+                                  stroke-width="2.5"
+                                  fill="none"
+                                  stroke-linecap="round"/>
+
+                            <line x1="120"
+                                  y1="{{ 137 + i * 29 }}"
+                                  x2="{{ 265 - i * 12 }}"
+                                  y2="{{ 137 + i * 29 }}"
+                                  stroke="#C9BED8"
+                                  stroke-width="5"
+                                  stroke-linecap="round"/>
+
+                        {% endfor %}
+
+                    </g>
+
+                    <!-- Post-it motivant -->
+
+                    <g transform="rotate(12 325 230)">
+
+                        <rect x="270" y="180"
+                              width="120" height="112"
+                              rx="7"
+                              fill="#F5DFB4"/>
+
+                        <rect x="303" y="171"
+                              width="52" height="17"
+                              rx="3"
+                              fill="#CDB7E6"/>
+
+                        <text x="330" y="216"
+                              text-anchor="middle"
+                              font-size="17"
+                              font-style="italic"
+                              fill="#755D38">
+                            Small steps,
+                        </text>
+
+                        <text x="330" y="238"
+                              text-anchor="middle"
+                              font-size="17"
+                              font-style="italic"
+                              fill="#755D38">
+                            big dreams.
+                        </text>
+
+                        <path d="M330 273
+                                 C295 253 323 247 330 260
+                                 C341 244 363 257 330 273"
+                              fill="#DBA4AD"/>
+
+                    </g>
+
+                    <!-- Crayon -->
+
+                    <g transform="rotate(25 325 115)">
+
+                        <rect x="320" y="60"
+                              width="14" height="90"
+                              rx="3"
+                              fill="#DBA8BE"/>
+
+                        <rect x="320" y="60"
+                              width="14" height="15"
+                              rx="3"
+                              fill="#B6A1D7"/>
+
+                        <path d="M320 150
+                                 H334 L327 169 Z"
+                              fill="#D1B899"/>
+
+                        <path d="M324 162
+                                 H330 L327 169 Z"
+                              fill="#695875"/>
+
+                    </g>
+
+                    <!-- Étoiles décoratives -->
+
+                    <path class="hero-star"
+                          d="M337 15 L342 31 L358 36
+                             L342 41 L337 57 L332 41
+                             L316 36 L332 31 Z"
+                          fill="#B39BD8"/>
+
+                    <path class="hero-star"
+                          d="M28 220 L32 231 L43 235
+                             L32 239 L28 250 L24 239
+                             L13 235 L24 231 Z"
+                          fill="#B39BD8"/>
+
+                    <circle cx="370" cy="100"
+                            r="7"
+                            fill="#E2AEB9"/>
+
+                    <circle cx="25" cy="95"
+                            r="7"
+                            fill="#A6B99B"/>
+
+                    <!-- Petites feuilles -->
+
+                    <path d="M55 300
+                             Q31 270 12 290
+                             Q28 313 55 300
+                             M55 300
+                             Q43 267 64 259
+                             Q81 286 55 300"
+                          fill="#AABB99"/>
+
+                </svg>
+
+            </div>
+
+
+            {# EXEMPLE STATIQUE DE PROGRESSION #}
+
+            <div class="hero-progress-card">
+
+                <div class="hero-progress-header">
+
+                    <span class="target-icon">◎</span>
+
+                    <div>
+                        <strong>Objectif de la semaine</strong>
+                        <small>Exemple de progression</small>
+                    </div>
+
+                    <strong class="hero-percent">75%</strong>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div class="hero-progress-value"
+                         style="width: 75%">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    {# ========================================== #}
+    {# 2. CITATION MOTIVANTE                     #}
+    {# ========================================== #}
+
+    <section class="motivation-banner">
+
+        <svg class="wave-top"
+             viewBox="0 0 1200 50"
+             preserveAspectRatio="none"
+             aria-hidden="true">
+
+            <path d="M0 50 V25
+                     Q150 -25 300 25
+                     T600 25 T900 25 T1200 25
+                     V50 Z"
+                  fill="#E3ECD9"/>
+
+        </svg>
+
+        <div class="motivation-content">
+
+            <span class="motivation-icon">✿</span>
+
+            <p>
+                Un petit effort aujourd'hui,<br>
+                une grande réussite demain.
+            </p>
+
+        </div>
+
+        <svg class="wave-bottom"
+             viewBox="0 0 1200 50"
+             preserveAspectRatio="none"
+             aria-hidden="true">
+
+            <path d="M0 0 H1200 V25
+                     Q1050 75 900 25
+                     T600 25 T300 25 T0 25 Z"
+                  fill="#E3ECD9"/>
+
+        </svg>
+
+    </section>
+
+
+    {# ========================================== #}
+    {# 3. LES QUATRE FONCTIONNALITÉS             #}
+    {# ========================================== #}
+
+    <section class="features" id="fonctionnalites">
+
+        <div class="section-heading">
+
+            <h2>Tout pour un semestre réussi.</h2>
+
+            <p>
+                Quatre fonctionnalités pour mieux
+                organiser tes études.
+            </p>
+
+        </div>
+
+        <div class="features-grid">
+
+
+            {# MATIÈRES #}
+
+            <article class="feature-card feature-purple">
+
+                <div class="feature-text">
+
+                    <h3>Organise tes matières.</h3>
+
+                    <p>
+                        Tous tes cours et leurs coefficients
+                        au même endroit.
+                    </p>
+
+                </div>
+
+                <svg class="feature-illustration"
+                     viewBox="0 0 120 120"
+                     aria-hidden="true">
+
+                    <rect x="13" y="80"
+                          width="95" height="22" rx="5"
+                          fill="#A6BB98"
+                          transform="rotate(-5 60 90)"/>
+
+                    <rect x="17" y="54"
+                          width="95" height="22" rx="5"
+                          fill="#DBA5BB"
+                          transform="rotate(5 60 65)"/>
+
+                    <rect x="10" y="27"
+                          width="90" height="22" rx="5"
+                          fill="#A78BD4"
+                          transform="rotate(-7 60 40)"/>
+
+                    <path d="M30 38 H83
+                             M31 65 H96
+                             M27 91 H89"
+                          stroke="#FFF9ED"
+                          stroke-width="3"
+                          stroke-linecap="round"/>
+
+                    <path d="M99 8 V27 M90 17 H108"
+                          stroke="#A78BD4"
+                          stroke-width="3"
+                          stroke-linecap="round"/>
+
+                </svg>
+
+            </article>
+
+
+            {# RÉVISIONS #}
+
+            <article class="feature-card feature-pink">
+
+                <div class="feature-text">
+
+                    <h3>Planifie tes révisions.</h3>
+
+                    <p>
+                        Crée un programme adapté
+                        à ton rythme.
+                    </p>
+
+                </div>
+
+                <svg class="feature-illustration"
+                     viewBox="0 0 120 120"
+                     aria-hidden="true">
+
+                    <g transform="rotate(7 60 60)">
+
+                        <rect x="12" y="28"
+                              width="96" height="82"
+                              rx="10"
+                              fill="#FFF9F5"
+                              stroke="#CB92A8"/>
+
+                        <rect x="12" y="28"
+                              width="96" height="25"
+                              rx="7"
+                              fill="#D6A1B5"/>
+
+                        <path d="M35 19 V39 M85 19 V39"
+                              stroke="#9B6B83"
+                              stroke-width="6"
+                              stroke-linecap="round"/>
+
+                        {% for i in 0..11 %}
+
+                            <rect x="{{ 24 + (i % 4) * 20 }}"
+                                  y="{{ 61 + (i // 4) * 15 }}"
+                                  width="13"
+                                  height="10"
+                                  rx="3"
+                                  fill="{{ i == 5 ? '#CB92A8' : '#F0DBE3' }}"/>
+
+                        {% endfor %}
+
+                    </g>
+
+                </svg>
+
+            </article>
+
+
+            {# EXAMENS #}
+
+            <article class="feature-card feature-yellow">
+
+                <div class="feature-text">
+
+                    <h3>Prépare tes examens.</h3>
+
+                    <p>
+                        Retrouve tes dates d'examens
+                        et les salles prévues.
+                    </p>
+
+                </div>
+
+                <svg class="feature-illustration"
+                     viewBox="0 0 120 120"
+                     aria-hidden="true">
+
+                    <g transform="rotate(7 60 60)">
+
+                        <rect x="25" y="16"
+                              width="78" height="100"
+                              rx="8"
+                              fill="#FFFDF6"
+                              stroke="#D7C28D"/>
+
+                        <rect x="43" y="8"
+                              width="42" height="15"
+                              rx="6"
+                              fill="#C6A66B"/>
+
+                        {% for y in [40, 62, 84] %}
+
+                            <rect x="35" y="{{ y }}"
+                                  width="14"
+                                  height="14"
+                                  rx="3"
+                                  fill="#EBD9A8"/>
+
+                            <path d="M38 {{ y + 7 }}
+                                     l4 4 l7 -10"
+                                  fill="none"
+                                  stroke="#AD955E"
+                                  stroke-width="2"/>
+
+                            <path d="M58 {{ y + 7 }} h31"
+                                  stroke="#D7C28D"
+                                  stroke-width="4"
+                                  stroke-linecap="round"/>
+
+                        {% endfor %}
+
+                    </g>
+
+                </svg>
+
+            </article>
+
+
+            {# PROGRESSION #}
+
+            <article class="feature-card feature-green">
+
+                <div class="feature-text">
+
+                    <h3>Célèbre tes progrès.</h3>
+
+                    <p>
+                        Visualise tes efforts,
+                        séance après séance.
+                    </p>
+
+                </div>
+
+                <svg class="feature-illustration"
+                     viewBox="0 0 120 120"
+                     aria-hidden="true">
+
+                    <rect x="10" y="25"
+                          width="104" height="87"
+                          rx="12"
+                          fill="#FFFDF8"/>
+
+                    {% for h in [25, 40, 34, 60] %}
+
+                        <rect x="{{ 23 + loop.index0 * 22 }}"
+                              y="{{ 100 - h }}"
+                              width="15"
+                              height="{{ h }}"
+                              rx="5"
+                              fill="{{ loop.last ? '#789669' : '#BACBAB' }}"/>
+
+                    {% endfor %}
+
+                    <path d="M18 50 L43 30 L65 35
+                             L104 8
+                             M88 8 H104 V24"
+                          stroke="#789669"
+                          stroke-width="3.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          fill="none"/>
+
+                </svg>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    {# ========================================== #}
+    {# 4. APERÇU STATIQUE DU PLANNING             #}
+    {# Aucune interaction ni calcul              #}
+    {# ========================================== #}
+
+    <section class="demo-section">
+
+        <div class="demo-container">
+
+            <div class="demo-planner">
+
+                <div class="demo-heading">
+
+                    <div>
+
+                        <h3>Mon planning de révision</h3>
+
+                        <small>
+                            Aperçu de ton futur espace étudiant
+                            — exemple fictif
+                        </small>
+
+                    </div>
+
+                    <span class="demo-calendar-icon">▦</span>
+
+                </div>
+
+
+                {# CALENDRIER FICTIF #}
+
+                <div class="demo-week">
+
+                    <div class="demo-day">
+                        <small>Lun</small>
+                        <strong>23</strong>
+                    </div>
+
+                    <div class="demo-day">
+                        <small>Mar</small>
+                        <strong>24</strong>
+                    </div>
+
+                    <div class="demo-day selected-day">
+                        <small>Mer</small>
+                        <strong>25</strong>
+                    </div>
+
+                    <div class="demo-day">
+                        <small>Jeu</small>
+                        <strong>26</strong>
+                    </div>
+
+                    <div class="demo-day">
+                        <small>Ven</small>
+                        <strong>27</strong>
+                    </div>
+
+                    <div class="demo-day">
+                        <small>Sam</small>
+                        <strong>28</strong>
+                    </div>
+
+                    <div class="demo-day">
+                        <small>Dim</small>
+                        <strong>29</strong>
+                    </div>
+
+                </div>
+
+
+                {# SÉANCES FICTIVES ET NON MODIFIABLES #}
+
+                <div class="demo-sessions">
+
+
+                    {# Mathématiques #}
+
+                    <div class="demo-session"
+                         style="cursor: default;">
+
+                        <span aria-hidden="true"
+                              style="
+                                  width: 25px;
+                                  height: 25px;
+                                  flex-shrink: 0;
+                                  display: flex;
+                                  align-items: center;
+                                  justify-content: center;
+                                  border-radius: 50%;
+                                  background: #ECE3F8;
+                                  color: #805FC2;
+                                  font-weight: bold;
+                              ">
+                            ✓
+                        </span>
+
+                        <div class="demo-session-info demo-purple">
+
+                            <strong class="demo-subject">
+                                Mathématiques
+                            </strong>
+
+                            <div class="demo-session-details">
+
+                                <small>60 min</small>
+
+                                <small class="demo-status"
+                                       style="color: #526B45;">
+                                    Terminée
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    {# Informatique #}
+
+                    <div class="demo-session"
+                         style="cursor: default;">
+
+                        <span aria-hidden="true"
+                              style="
+                                  width: 25px;
+                                  height: 25px;
+                                  flex-shrink: 0;
+                                  display: flex;
+                                  align-items: center;
+                                  justify-content: center;
+                                  border-radius: 50%;
+                                  background: #ECE3F8;
+                                  color: #805FC2;
+                                  font-weight: bold;
+                              ">
+                            ✓
+                        </span>
+
+                        <div class="demo-session-info demo-pink">
+
+                            <strong class="demo-subject">
+                                Informatique
+                            </strong>
+
+                            <div class="demo-session-details">
+
+                                <small>45 min</small>
+
+                                <small class="demo-status"
+                                       style="color: #526B45;">
+                                    Terminée
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    {# Anglais #}
+
+                    <div class="demo-session"
+                         style="cursor: default;">
+
+                        <span aria-hidden="true"
+                              style="
+                                  width: 25px;
+                                  height: 25px;
+                                  flex-shrink: 0;
+                                  display: flex;
+                                  align-items: center;
+                                  justify-content: center;
+                                  border-radius: 50%;
+                                  background: #F3F0F7;
+                                  color: #79688E;
+                                  font-weight: bold;
+                              ">
+                            ◷
+                        </span>
+
+                        <div class="demo-session-info demo-green">
+
+                            <strong class="demo-subject">
+                                Anglais
+                            </strong>
+
+                            <div class="demo-session-details">
+
+                                <small>30 min</small>
+
+                                <small class="demo-status">
+                                    Prévue
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    {# Économie #}
+
+                    <div class="demo-session"
+                         style="cursor: default;">
+
+                        <span aria-hidden="true"
+                              style="
+                                  width: 25px;
+                                  height: 25px;
+                                  flex-shrink: 0;
+                                  display: flex;
+                                  align-items: center;
+                                  justify-content: center;
+                                  border-radius: 50%;
+                                  background: #F3F0F7;
+                                  color: #79688E;
+                                  font-weight: bold;
+                              ">
+                            ◷
+                        </span>
+
+                        <div class="demo-session-info demo-yellow">
+
+                            <strong class="demo-subject">
+                                Économie
+                            </strong>
+
+                            <div class="demo-session-details">
+
+                                <small>60 min</small>
+
+                                <small class="demo-status">
+                                    Prévue
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {# PROGRESSION STATIQUE À 50 % #}
+
+                <div class="demo-progress">
+
+                    <div class="progress-heading">
+
+                        <span>Exemple de progression</span>
+
+                        <strong>50%</strong>
+
+                    </div>
+
+                    <div class="progress-track"
+                         role="progressbar"
+                         aria-label="Exemple fictif de progression"
+                         aria-valuemin="0"
+                         aria-valuemax="100"
+                         aria-valuenow="50">
+
+                        <div class="demo-progress-value"
+                             style="width: 50%;">
+                        </div>
+
+                    </div>
+
+                    <p id="demo-progress-count">
+
+                        2 séances terminées sur 4
+
+                    </p>
+
+                </div>
+
+
+                {# MESSAGE MOTIVANT #}
+
+                <div class="demo-message">
+
+                    Progress, not perfection. ♡
+
+                </div>
+
+            </div>
+
+
+            {# TEXTE DE PRÉSENTATION #}
+
+            <div class="demo-content">
+
+                <span class="demo-label">
+                    TON QUOTIDIEN, EN MIEUX
+                </span>
+
+                <h2>
+
+                    Étudie mieux.
+
+                    <span>Respire un peu plus.</span>
+
+                </h2>
+
+                <p>
+                    Retrouve ton programme de révision
+                    et tes prochaines échéances dans
+                    un espace simple et agréable.
+                </p>
+
+                <ul class="demo-benefits">
+
+                    <li>Des révisions mieux organisées</li>
+
+                    <li>Des objectifs plus clairs</li>
+
+                    <li>Une progression visible</li>
+
+                </ul>
+
+                <span class="demo-invitation">
+
+                    Imagine ton prochain semestre,
+                    mieux organisé et à ton rythme. ♡
+
+                </span>
+
+                <svg class="demo-arrow"
+                     viewBox="0 0 150 50"
+                     aria-hidden="true">
+
+                    <path d="M145 6
+                             Q100 45 65 20
+                             T6 30
+                             M20 12 L6 30 L25 38"
+                          stroke="#9275D1"
+                          stroke-width="2.5"
+                          stroke-dasharray="5 5"
+                          stroke-linecap="round"
+                          fill="none"/>
+
+                </svg>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    {# ========================================== #}
+    {# 5. SECTION FINALE ET DIPLÔMÉS             #}
+    {# ========================================== #}
+
+    <section class="home-cta">
+
+        <div class="graduation-illustration">
+
+            <svg viewBox="0 0 400 300"
+                 role="img"
+                 aria-label="Trois étudiants célébrant leur diplôme">
+
+                <ellipse cx="200" cy="155"
+                         rx="175" ry="135"
+                         fill="#EFD5E0"/>
+
+                {% set graduates = [
+                    {
+                        x: 90,
+                        y: 105,
+                        skin: '#D9A17E',
+                        hair: '#54404A',
+                        gown: '#9275D1'
+                    },
+                    {
+                        x: 200,
+                        y: 80,
+                        skin: '#AD7858',
+                        hair: '#47313A',
+                        gown: '#8CA780'
+                    },
+                    {
+                        x: 310,
+                        y: 110,
+                        skin: '#EDBB97',
+                        hair: '#8E6254',
+                        gown: '#C29BC6'
+                    }
+                ] %}
+
+                {% for person in graduates %}
+
+                    <g transform="translate({{ person.x }},{{ person.y }})">
+
+                        <!-- Tenue -->
+
+                        <path d="M-38 100
+                                 Q-42 52 0 43
+                                 Q42 52 38 100
+                                 L49 170 H-49 Z"
+                              fill="{{ person.gown }}"/>
+
+                        <path d="M-24 58 L0 96 L24 58"
+                              stroke="#FFFDF9"
+                              stroke-width="8"
+                              fill="none"/>
+
+                        <!-- Cou -->
+
+                        <rect x="-11" y="25"
+                              width="22" height="30"
+                              rx="6"
+                              fill="{{ person.skin }}"/>
+
+                        <!-- Visage et cheveux -->
+
+                        <ellipse cx="0" cy="0"
+                                 rx="32" ry="40"
+                                 fill="{{ person.hair }}"/>
+
+                        <ellipse cx="0" cy="5"
+                                 rx="26" ry="32"
+                                 fill="{{ person.skin }}"/>
+
+                        <path d="M-28 -5
+                                 Q-25 -35 0 -32
+                                 Q32 -32 29 0
+                                 Q6 -5 -8 -20
+                                 Q-18 0 -28 -5 Z"
+                              fill="{{ person.hair }}"/>
+
+                        <circle cx="-10" cy="7"
+                                r="2"
+                                fill="#4A3541"/>
+
+                        <circle cx="10" cy="7"
+                                r="2"
+                                fill="#4A3541"/>
+
+                        <path d="M-8 20 Q0 27 9 20"
+                              stroke="#784B50"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              fill="none"/>
+
+                        <!-- Chapeau de diplômé -->
+
+                        <path d="M-35 -30
+                                 L0 -47 L35 -30 L0 -13 Z"
+                              fill="#594477"/>
+
+                        <path d="M-20 -25 V-12
+                                 Q0 -2 20 -12 V-25"
+                              fill="#594477"/>
+
+                        <path d="M35 -30 V-7"
+                              stroke="#D4AA58"
+                              stroke-width="3"/>
+
+                        <circle cx="35" cy="-6"
+                                r="4"
+                                fill="#D4AA58"/>
+
+                        <!-- Diplôme -->
+
+                        <g transform="rotate(-12 15 130)">
+
+                            <rect x="-17" y="120"
+                                  width="65" height="23"
+                                  rx="11"
+                                  fill="#FFF7E2"/>
+
+                            <rect x="12" y="117"
+                                  width="9" height="29"
+                                  fill="#D39CAF"/>
+
+                        </g>
+
+                    </g>
+
+                {% endfor %}
+
+                <!-- Étoiles -->
+
+                <path d="M35 30 l5 12 12 5
+                         -12 5 -5 12 -5 -12
+                         -12 -5 12 -5 Z"
+                      fill="#C6A2DC"/>
+
+                <path d="M350 25 l5 12 12 5
+                         -12 5 -5 12 -5 -12
+                         -12 -5 12 -5 Z"
+                      fill="#DFBA70"/>
+
+                <path d="M275 15 l4 9 9 4
+                         -9 4 -4 9 -4 -9
+                         -9 -4 9 -4 Z"
+                      fill="#A6B99B"/>
+
+            </svg>
+
+        </div>
+
+        <div class="cta-content">
+
+            <span class="cta-decoration">✧</span>
+
+            <h2>Ton futur te dira merci.</h2>
+
+            <p>
+                Chaque page révisée et chaque séance terminée
+                te rapprochent de tes rêves.
+            </p>
+
+            {% if app.user %}
+
+                <a href="{{ path('app_dashboard') }}"
+                   class="home-btn-primary">
+
+                    Accéder à mon espace →
+
+                </a>
+
+            {% else %}
+
+                <a href="{{ path('app_register') }}"
+                   class="home-btn-primary">
+
+                    Créer mon planning →
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    {# ========================================== #}
+    {# 6. CADEAU FLOTTANT                        #}
+    {# ========================================== #}
+
+    <div class="floating-gift">
+
+        <span class="gift-tooltip">
+
+            Psst... un petit mot pour toi !
+
+        </span>
+
+        <button type="button"
+                id="gift-button"
+                class="gift-button"
+                aria-label="Découvrir le message surprise"
+                aria-haspopup="dialog"
+                aria-controls="gift-modal">
+
+            <svg width="30"
+                 height="30"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <rect x="3" y="8"
+                      width="18" height="4" rx="1"/>
+
+                <path d="M5 12v9h14v-9"/>
+
+                <path d="M12 8v13"/>
+
+                <path d="M12 8
+                         C7 8 5 5 7 3
+                         C9 1 12 5 12 8"/>
+
+                <path d="M12 8
+                         C17 8 19 5 17 3
+                         C15 1 12 5 12 8"/>
+
+            </svg>
+
+        </button>
+
+    </div>
+
+
+    {# ========================================== #}
+    {# 7. FENÊTRE SURPRISE                       #}
+    {# ========================================== #}
+
+    <dialog id="gift-modal"
+            class="gift-modal"
+            aria-labelledby="gift-title">
+
+        <div class="gift-modal-content">
+
+            <button type="button"
+                    id="close-gift"
+                    class="gift-close"
+                    aria-label="Fermer le message">
+
+                ×
+
+            </button>
+
+            <div class="gift-illustration">
+
+                <svg viewBox="0 0 160 120"
+                     aria-hidden="true">
+
+                    <!-- Boîte cadeau -->
+
+                    <rect x="38" y="57"
+                          width="84" height="55"
+                          rx="6"
+                          fill="#D9C6F1"/>
+
+                    <rect x="74" y="57"
+                          width="12" height="55"
+                          fill="#B391DB"/>
+
+                    <!-- Couvercle ouvert -->
+
+                    <g class="gift-lid"
+                       transform="rotate(-17 80 40)">
+
+                        <rect x="32" y="34"
+                              width="96" height="18"
+                              rx="4"
+                              fill="#B391DB"/>
+
+                        <rect x="74" y="34"
+                              width="13" height="18"
+                              fill="#E7D9F5"/>
+
+                        <path d="M80 34
+                                 C37 25 58 -7 80 34
+                                 C101 -7 127 25 80 34"
+                              fill="none"
+                              stroke="#B391DB"
+                              stroke-width="6"/>
+
+                    </g>
+
+                    <!-- Petites étoiles -->
+
+                    <path d="M18 30 l3 7 7 3
+                             -7 3 -3 7 -3 -7
+                             -7 -3 7 -3 Z"
+                          fill="#E7BBCA"/>
+
+                    <path d="M140 20 l3 7 7 3
+                             -7 3 -3 7 -3 -7
+                             -7 -3 7 -3 Z"
+                          fill="#C6D4AD"/>
+
+                    <path d="M120 2 l3 6 6 3
+                             -6 3 -3 6 -3 -6
+                             -6 -3 6 -3 Z"
+                          fill="#E9C77F"/>
+
+                </svg>
+
+            </div>
+
+            <h2 id="gift-title">
+
+                Une pensée pour toi...
+
+            </h2>
+
+            <div class="quran-quote">
+
+                <p class="arabic-verse"
+                   lang="ar"
+                   dir="rtl">
+
+                    ﴿ وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ﴾
+
+                </p>
+
+                <p class="verse-translation">
+
+                    Ma réussite ne dépend que d'Allah.
+
+                </p>
+
+                <span class="verse-reference"
+                      lang="ar"
+                      dir="rtl">
+
+                    سورة هود — الآية ٨٨
+
+                </span>
+
+            </div>
+
+            <p class="gift-message">
+
+                Fais de ton mieux, garde confiance
+                et avance à ton rythme.
+                Chaque effort compte.
+
+            </p>
+
+            <button type="button"
+                    id="continue-adventure"
+                    class="home-btn-primary">
+
+                Continuer mon aventure ♡
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+</div>
+
+{% endblock %}

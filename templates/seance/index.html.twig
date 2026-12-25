@@ -1,0 +1,2053 @@
+{% extends 'student_layout.html.twig' %}
+
+{% block title %}Mes révisions{% endblock %}
+
+{% block stylesheets %}
+
+    {{ parent() }}
+
+    <style>
+
+        /* FORMULAIRE */
+
+        #seance-form .matiere-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            align-items: start;
+        }
+
+        #seance-form .matiere-form-field {
+            min-width: 0;
+        }
+
+        #seance-form label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #302740;
+            margin-bottom: 9px;
+        }
+
+        #seance-form input:not([type="hidden"]),
+        #seance-form select {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            min-width: 0;
+            height: 49px;
+            margin: 0;
+            padding: 12px 15px;
+            border: 1px solid #DED6EB;
+            border-radius: 12px;
+            background-color: #FAF9FD;
+            color: #302740;
+            font-family: inherit;
+            font-size: 14px;
+            transition: 0.25s;
+        }
+
+        #seance-form select,
+        #seance-form input[type="date"],
+        #seance-form input[type="time"] {
+            cursor: pointer;
+        }
+
+        #seance-form input:focus,
+        #seance-form select:focus {
+            outline: none;
+            border-color: #805FC2;
+            background-color: white;
+            box-shadow: 0 0 0 3px #ECE3F8;
+        }
+
+        #seance-form input::placeholder {
+            color: #A49AAC;
+        }
+
+        /* VALIDATION */
+
+        #seance-form ul {
+            list-style: none;
+            background: #FFF0F0;
+            color: #C54C64;
+            padding: 9px 12px;
+            border-radius: 8px;
+            margin: 8px 0;
+            font-size: 12px;
+        }
+
+        #seance-form .matiere-form-field:has(> ul) input,
+        #seance-form .matiere-form-field:has(> ul) select,
+        #seance-form input[aria-invalid="true"],
+        #seance-form select[aria-invalid="true"] {
+            border: 2px solid #DC6379;
+            background-color: #FFF5F7;
+        }
+
+        #seance-form .matiere-form-field:has(> ul) label {
+            color: #C54C64;
+        }
+
+        /* MESSAGE D'AIDE */
+
+        #seance-form .matiere-form-help {
+            display: block;
+            background: #F5F0FA;
+            color: #674995;
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-top: 22px;
+            font-size: 12px;
+        }
+
+        /* TACHES DANS LE FORMULAIRE */
+
+        .planning-taches {
+            margin-top: 28px;
+            padding: 22px;
+            background: #FAF9FD;
+            border: 1px solid #E9E3F0;
+            border-radius: 16px;
+        }
+
+        .planning-taches-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .planning-taches-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            background: #ECE3F8;
+            color: #805FC2;
+            border-radius: 12px;
+        }
+
+        .planning-taches-icon svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        .planning-taches-heading h3 {
+            margin: 0 0 5px;
+            color: #674995;
+            font-size: 17px;
+        }
+
+        .planning-taches-heading p {
+            margin: 0;
+            font-size: 12px;
+            color: #62576E;
+        }
+
+        .planning-task-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .planning-task-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 49px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            background: #ECE3F8;
+            color: #674995;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .planning-task-field {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .planning-task-remove {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 49px;
+            flex-shrink: 0;
+            border: 1px solid #F1DCE4;
+            border-radius: 10px;
+            background: #FFF0F3;
+            color: #C54C64;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .planning-task-remove svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .planning-task-remove:hover {
+            background: #F6E0E6;
+        }
+
+        .planning-task-remove:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .planning-task-add {
+            display: block;
+            width: 100%;
+            margin-top: 16px;
+            padding: 13px;
+            border: 1px dashed #B59BDB;
+            border-radius: 12px;
+            background: white;
+            color: #674995;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .planning-task-add:hover {
+            background: #ECE3F8;
+        }
+
+        /* INFORMATIONS DES CARTES */
+
+        .revision-details {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 18px 0 22px;
+        }
+
+        .revision-details p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            margin: 0;
+            border-radius: 10px;
+            background: #FAF9FD;
+            color: #62576E;
+            font-size: 13px;
+        }
+
+        .revision-details svg {
+            width: 18px;
+            height: 18px;
+            color: var(--card-accent);
+            flex-shrink: 0;
+        }
+
+        /* STATUTS */
+
+        .revision-prevue,
+        .revision-encours,
+        .revision-terminee {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .revision-prevue {
+            background: #FAEDCA;
+            color: #80612D;
+        }
+
+        .revision-encours {
+            background: #E8EFF7;
+            color: #536F8A;
+        }
+
+        .revision-terminee {
+            background: #E3ECD9;
+            color: #526B45;
+        }
+
+        /* CHECKLIST DES TACHES */
+
+        .revision-taches {
+            margin: 16px 0;
+        }
+
+        .revision-taches h4 {
+            color: #674995;
+            margin: 0 0 12px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .revision-task {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #FAF9FD;
+            border: 1px solid #EEE8F5;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+
+        .revision-task form:first-child {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .revision-task label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: #302740;
+            overflow-wrap: anywhere;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .revision-task input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            accent-color: #805FC2;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .revision-task input[type="checkbox"]:disabled {
+            cursor: default;
+        }
+
+        .revision-task-done {
+            text-decoration: line-through;
+            color: #92899E;
+        }
+
+        .revision-task-delete {
+            background: transparent;
+            border: none;
+            color: #C54C64;
+            cursor: pointer;
+            font-size: 20px;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+
+        .revision-task-delete:hover {
+            background: #FCE5EB;
+        }
+
+        .revision-task-add {
+            display: block;
+            text-align: center;
+            padding: 11px;
+            border: 1px dashed #B59BDB;
+            border-radius: 10px;
+            color: #674995;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 12px;
+            transition: 0.25s;
+        }
+
+        .revision-task-add:hover {
+            background: #ECE3F8;
+        }
+
+        .revision-no-task {
+            font-size: 13px;
+            color: #92899E;
+            text-align: center;
+            background: #FAF9FD;
+            border-radius: 10px;
+            padding: 16px 10px;
+        }
+
+        /* BARRE DE PROGRESSION */
+
+        .revision-progress {
+            margin: 20px 0;
+        }
+
+        .revision-progress-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #62576E;
+            margin-bottom: 9px;
+        }
+
+        .revision-progress-label strong {
+            color: #805FC2;
+            font-size: 15px;
+        }
+
+        .revision-progress-track {
+            height: 10px;
+            background: #ECE3F8;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .revision-progress-fill {
+            height: 100%;
+            background: #805FC2;
+            border-radius: 20px;
+            transition: width 0.4s ease;
+        }
+
+        /* CARTE TERMINEE */
+
+        .revision-card-terminee {
+            --card-accent: #668557;
+            --card-pastel: #E3ECD9;
+        }
+
+        .revision-card-terminee .revision-progress-fill {
+            background: #668557;
+        }
+
+        .revision-card-terminee .revision-progress-label strong {
+            color: #668557;
+        }
+
+        .revision-bravo {
+            background: #E3ECD9;
+            color: #526B45;
+            padding: 13px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        /* SEANCE VERROUILLEE */
+
+        .revision-verrouillee {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 12px;
+            background: #F3F0F7;
+            color: #92899E;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .revision-verrouillee svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        /* FILTRES DES SEANCES */
+
+        .revision-filtres {
+            background: #FFFFFF;
+            border: 1px solid #E9E3F0;
+            border-radius: 18px;
+            padding: 24px;
+            margin: 25px 0;
+        }
+
+        .revision-filtres-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 22px;
+        }
+
+        .revision-filtres-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: #ECE3F8;
+            color: #805FC2;
+        }
+
+        .revision-filtres-icon svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        .revision-filtres-heading h3 {
+            margin: 0 0 5px;
+            color: #674995;
+            font-size: 18px;
+        }
+
+        .revision-filtres-heading p {
+            margin: 0;
+            color: #62576E;
+            font-size: 13px;
+        }
+
+        .revision-filtres-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .revision-filtre-field {
+            min-width: 0;
+        }
+
+        .revision-filtre-field label {
+            display: block;
+            margin-bottom: 9px;
+            color: #302740;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .revision-filtre-field select,
+        .revision-filtre-field input {
+            box-sizing: border-box;
+            width: 100%;
+            min-width: 0;
+            height: 48px;
+            padding: 12px;
+            border: 1px solid #DED6EB;
+            border-radius: 10px;
+            background: #FAF9FD;
+            color: #302740;
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .revision-filtre-field select:focus,
+        .revision-filtre-field input:focus {
+            outline: none;
+            border-color: #805FC2;
+            box-shadow: 0 0 0 3px #ECE3F8;
+        }
+
+        .revision-filtres-actions {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .revision-filtrer-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: #805FC2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .revision-filtrer-button:hover {
+            background: #674995;
+        }
+
+        .revision-reset-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            border: 1px solid #DED6EB;
+            border-radius: 10px;
+            background: white;
+            color: #674995;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .revision-reset-button:hover {
+            background: #F5F0FA;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 650px) {
+
+            #seance-form .matiere-form-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .planning-taches {
+                padding: 14px;
+            }
+
+            .planning-task-row {
+                gap: 7px;
+            }
+
+            .planning-task-number {
+                width: 30px;
+            }
+
+            .planning-task-remove {
+                width: 36px;
+            }
+
+            .revision-filtres-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .revision-filtres {
+                padding: 16px;
+            }
+        }
+
+    </style>
+
+{% endblock %}
+
+
+{% block student_content %}
+
+<div class="matieres-page">
+
+    {# 1. EN-TETE #}
+
+    <div class="dashboard-heading">
+
+        <span class="dashboard-label">
+            ✧ MON ESPACE ÉTUDIANT
+        </span>
+
+        <span class="dashboard-date">
+            {{ "now"|date("d/m/Y") }}
+        </span>
+
+    </div>
+
+
+    {# 2. BANNIERE #}
+
+    <section class="matieres-banner">
+
+        <div class="matieres-banner-text">
+
+            <h1>Mes révisions</h1>
+
+            <p>
+                Organise tes séances de révision
+                et avance sereinement vers tes objectifs.
+            </p>
+
+            <a href="{{ path('app_seance_new') }}#seance-form"
+               class="matiere-add-button">
+
+                + Ajouter une séance
+
+            </a>
+
+        </div>
+
+        <div class="matieres-banner-illustration">
+
+            <svg viewBox="0 0 220 180"
+                 aria-hidden="true">
+
+                <circle cx="110" cy="90"
+                        r="80" fill="#DFD1F0"/>
+
+                <g transform="rotate(-8 100 90)">
+
+                    <rect x="37" y="35"
+                          width="120" height="120"
+                          rx="12" fill="#B59BDB"/>
+
+                    <rect x="43" y="27"
+                          width="120" height="120"
+                          rx="12" fill="#FFFDF9"/>
+
+                    <rect x="43" y="27"
+                          width="120" height="32"
+                          rx="10" fill="#B59BDB"/>
+
+                    <path d="M68 18 V40
+                             M137 18 V40"
+                          stroke="#674995"
+                          stroke-width="5"
+                          stroke-linecap="round"/>
+
+                    {% for i in 0..2 %}
+
+                        {% for j in 0..3 %}
+
+                            <rect x="{{ 55 + j * 26 }}"
+                                  y="{{ 70 + i * 23 }}"
+                                  width="19"
+                                  height="16"
+                                  rx="4"
+                                  fill="#ECE3F8"/>
+
+                        {% endfor %}
+
+                    {% endfor %}
+
+                    <rect x="81" y="93"
+                          width="19" height="16"
+                          rx="4" fill="#B59BDB"/>
+
+                </g>
+
+                <g transform="rotate(12 160 120)">
+
+                    <rect x="135" y="100"
+                          width="65" height="65"
+                          rx="6" fill="#FAEDCA"/>
+
+                    <text x="167" y="123"
+                          text-anchor="middle"
+                          font-size="11"
+                          fill="#80612D">
+
+                        Study
+
+                    </text>
+
+                    <text x="167" y="137"
+                          text-anchor="middle"
+                          font-size="12"
+                          fill="#80612D">
+
+                        time!
+
+                    </text>
+
+                    <text x="167" y="153"
+                          text-anchor="middle"
+                          font-size="15"
+                          fill="#DBA4AD">
+
+                        ♡
+
+                    </text>
+
+                </g>
+
+                <path d="M180 15
+                         l4 10 10 4
+                         -10 4 -4 10
+                         -4 -10 -10 -4
+                         10 -4 Z"
+                      fill="#AA8BD4"/>
+
+            </svg>
+
+        </div>
+
+    </section>
+
+
+    {# 3. MESSAGES FLASH #}
+
+    {% for message in app.flashes('success') %}
+
+        <div class="flash-success" role="status">
+            ✓ {{ message }}
+        </div>
+
+    {% endfor %}
+
+    {% for message in app.flashes('error') %}
+
+        <div class="flash-error" role="alert">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+
+    {# 4. FORMULAIRE AJOUT / MODIFICATION #}
+
+    {% if form is defined and form is not null %}
+
+        {% set isEdit = editMode|default(false) %}
+
+        <section class="matiere-form-section"
+                 id="seance-form">
+
+            <div class="matiere-form-heading">
+
+                <div class="matiere-form-icon">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        {% if isEdit %}
+
+                            <path d="M12 20 H21"/>
+
+                            <path d="M16.5 3.5
+                                     a2.1 2.1 0 0 1 3 3
+                                     L9 17
+                                     l-4 1 1-4 Z"/>
+
+                        {% else %}
+
+                            <rect x="3" y="5"
+                                  width="18" height="16"
+                                  rx="3"/>
+
+                            <path d="M7 3 V7
+                                     M17 3 V7
+                                     M3 10 H21
+                                     M12 13 V19
+                                     M9 16 H15"/>
+
+                        {% endif %}
+
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    {% if isEdit %}
+
+                        <h2>Modifier la séance</h2>
+
+                        <p>Mets à jour ton planning de révision.</p>
+
+                    {% else %}
+
+                        <h2>Planifier une séance</h2>
+
+                        <p>Une nouvelle étape vers tes objectifs.</p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            {{ form_start(form, {
+                'attr': {
+                    'class': 'auth-form matiere-form revision-form',
+                    'novalidate': 'novalidate',
+                    'data-turbo': 'false'
+                }
+            }) }}
+
+                {{ form_errors(form) }}
+
+                <div class="matiere-form-grid revision-form-grid">
+
+                    {# MATIERE #}
+
+                    <div class="matiere-form-field">
+
+                        {{ form_label(form.matiere, 'Matière') }}
+
+                        {{ form_widget(form.matiere) }}
+
+                        {{ form_errors(form.matiere) }}
+
+                    </div>
+
+
+                    {# DATE #}
+
+                    <div class="matiere-form-field">
+
+                        {{ form_label(form.date, 'Date de révision') }}
+
+                        {{ form_widget(form.date) }}
+
+                        {{ form_errors(form.date) }}
+
+                    </div>
+
+
+                    {# HEURE DE DEBUT #}
+
+                    <div class="matiere-form-field">
+
+                        {{ form_label(form.heureDebut, 'Heure de début') }}
+
+                        {{ form_widget(form.heureDebut) }}
+
+                        {{ form_errors(form.heureDebut) }}
+
+                    </div>
+
+
+                    {# HEURE DE FIN #}
+
+                    <div class="matiere-form-field">
+
+                        {{ form_label(form.heureFin, 'Heure de fin') }}
+
+                        {{ form_widget(form.heureFin) }}
+
+                        {{ form_errors(form.heureFin) }}
+
+                    </div>
+
+                </div>
+
+
+                <small class="matiere-form-help">
+
+                    La durée de ta séance sera calculée
+                    automatiquement à partir des horaires.
+
+                </small>
+
+
+                {# 5. SAISIE DES TACHES #}
+
+                <section class="planning-taches">
+
+                    <div class="planning-taches-heading">
+
+                        <div class="planning-taches-icon">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.7"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round">
+
+                                <path d="M4 6 L6 8 L10 4
+                                         M4 13 L6 15 L10 11
+                                         M4 20 L6 22 L10 18
+                                         M14 6 H21
+                                         M14 13 H21
+                                         M14 20 H21"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Mes tâches de révision</h3>
+
+                            <p>
+                                Définis les objectifs à réaliser
+                                pendant cette séance.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    {# ERREURS DE LA COLLECTION #}
+
+                    {{ form_errors(form.taches) }}
+
+
+                    {# LISTE DES CHAMPS DE TACHES #}
+
+                    <div id="taches-container">
+
+                        {% for tacheForm in form.taches %}
+
+                            <div class="planning-task-row"
+                                 data-index="{{ tacheForm.vars.name }}">
+
+                                <span class="planning-task-number">
+                                    {{ loop.index }}
+                                </span>
+
+                                <div class="planning-task-field matiere-form-field">
+
+                                    {{ form_errors(tacheForm) }}
+
+                                    {{ form_widget(tacheForm.description, {
+                                        'attr': {
+                                            'placeholder': 'Ex : Réviser le chapitre 1',
+                                            'aria-label': 'Description de la tâche'
+                                        }
+                                    }) }}
+
+                                    {{ form_errors(tacheForm.description) }}
+
+                                </div>
+
+                                <button type="button"
+                                        class="planning-task-remove"
+                                        title="Retirer la tâche"
+                                        aria-label="Retirer la tâche">
+
+                                    <svg viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.7"
+                                         stroke-linecap="round"
+                                         stroke-linejoin="round">
+
+                                        <path d="M3 6 H21
+                                                 M8 6 V3 H16 V6
+                                                 M5 6 L6 21 H18 L19 6
+                                                 M10 10 V17
+                                                 M14 10 V17"/>
+
+                                    </svg>
+
+                                </button>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    {# MODELE POUR UNE NOUVELLE TACHE #}
+
+                    <template id="tache-prototype">
+
+                        <div class="planning-task-row"
+                             data-index="__name__">
+
+                            <span class="planning-task-number">
+                            </span>
+
+                            <div class="planning-task-field matiere-form-field">
+
+                                {{ form_widget(form.taches.vars.prototype.description, {
+                                    'attr': {
+                                        'placeholder': 'Ex : Faire les exercices du TP',
+                                        'aria-label': 'Description de la tâche'
+                                    }
+                                }) }}
+
+                            </div>
+
+                            <button type="button"
+                                    class="planning-task-remove"
+                                    title="Retirer la tâche"
+                                    aria-label="Retirer la tâche">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.7"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round">
+
+                                    <path d="M3 6 H21
+                                             M8 6 V3 H16 V6
+                                             M5 6 L6 21 H18 L19 6
+                                             M10 10 V17
+                                             M14 10 V17"/>
+
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                    </template>
+
+
+                    <button type="button"
+                            id="ajouter-tache"
+                            class="planning-task-add">
+
+                        + Ajouter une autre tâche
+
+                    </button>
+
+
+                    <small class="matiere-form-help">
+
+                        Ajoute au moins une tâche.
+                        Tu pourras cocher tes objectifs
+                        au fur et à mesure de ta révision.
+
+                    </small>
+
+                </section>
+
+
+
+                {% do form.taches.setRendered() %}
+
+
+                {# BOUTONS DU FORMULAIRE #}
+
+                <div class="matiere-form-actions">
+
+                    <a href="{{ path('app_seance_index') }}"
+                       class="matiere-cancel-button"
+                       data-turbo="false">
+
+                        Annuler
+
+                    </a>
+
+                    <button type="submit"
+                            class="matiere-save-button">
+
+                        {% if isEdit %}
+
+                            Enregistrer les modifications
+
+                        {% else %}
+
+                            + Planifier la séance
+
+                        {% endif %}
+
+                    </button>
+
+                </div>
+
+            {{ form_end(form) }}
+
+        </section>
+
+
+        {# JAVASCRIPT : AJOUT ET SUPPRESSION DES CHAMPS #}
+
+        <script>
+
+            (function () {
+
+                const container =
+                    document.getElementById('taches-container');
+
+                const prototype =
+                    document.getElementById('tache-prototype');
+
+                const boutonAjouter =
+                    document.getElementById('ajouter-tache');
+
+                if (!container || !prototype || !boutonAjouter) {
+                    return;
+                }
+
+                let index = 0;
+
+                container.querySelectorAll('.planning-task-row')
+                    .forEach(function (ligne) {
+
+                        index = Math.max(
+                            index,
+                            Number(ligne.dataset.index) + 1
+                        );
+
+                    });
+
+
+                // Actualiser les numeros des taches
+
+                function actualiserNumeros() {
+
+                    const lignes = container.querySelectorAll(
+                        '.planning-task-row'
+                    );
+
+                    lignes.forEach(function (ligne, position) {
+
+                        ligne.querySelector(
+                            '.planning-task-number'
+                        ).textContent = position + 1;
+
+                        ligne.querySelector(
+                            '.planning-task-remove'
+                        ).disabled = lignes.length === 1;
+
+                    });
+
+                }
+
+
+                // Ajouter un nouveau champ
+
+                function ajouterTache() {
+
+                    const nouveauChamp =
+                        prototype.innerHTML.replace(
+                            /__name__/g,
+                            String(index)
+                        );
+
+                    container.insertAdjacentHTML(
+                        'beforeend',
+                        nouveauChamp
+                    );
+
+                    index++;
+
+                    actualiserNumeros();
+
+                }
+
+
+                // Clic sur Ajouter une autre tache
+
+                boutonAjouter.addEventListener(
+                    'click',
+                    ajouterTache
+                );
+
+
+                // Supprimer un champ de tache
+
+                container.addEventListener(
+                    'click',
+                    function (event) {
+
+                        const bouton = event.target.closest(
+                            '.planning-task-remove'
+                        );
+
+                        if (!bouton) {
+                            return;
+                        }
+
+                        const lignes =
+                            container.querySelectorAll(
+                                '.planning-task-row'
+                            );
+
+                        if (lignes.length <= 1) {
+                            return;
+                        }
+
+                        bouton.closest(
+                            '.planning-task-row'
+                        ).remove();
+
+                        actualiserNumeros();
+
+                    }
+                );
+
+
+                // Toujours afficher au moins une tache
+
+                if (container.children.length === 0) {
+
+                    ajouterTache();
+
+                }
+
+                actualiserNumeros();
+
+            })();
+
+        </script>
+
+    {% endif %}
+
+
+    {# 6. FILTRAGE DES SEANCES #}
+
+    {% if matieres is defined %}
+
+        <section class="revision-filtres">
+
+            <div class="revision-filtres-heading">
+
+                <div class="revision-filtres-icon">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M3 5 H21
+                                 L14 13 V20
+                                 L10 18 V13 Z"/>
+
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h3>Filtrer mes révisions</h3>
+
+                    <p>Retrouve facilement tes séances.</p>
+
+                </div>
+
+            </div>
+
+            <form method="get"
+                  action="{{ path('app_seance_index') }}"
+                  data-turbo="false">
+
+                <div class="revision-filtres-grid">
+
+                    {# FILTRE PAR MATIERE #}
+
+                    <div class="revision-filtre-field">
+
+                        <label for="filtre-matiere">
+                            Matière
+                        </label>
+
+                        <select name="matiere"
+                                id="filtre-matiere">
+
+                            <option value="">
+                                Toutes les matières
+                            </option>
+
+                            {% for matiere in matieres %}
+
+                                <option value="{{ matiere.id }}"
+
+                                    {% if matiereFiltre|default('') == matiere.id %}
+                                        selected
+                                    {% endif %}>
+
+                                    {{ matiere.nom }}
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    {# FILTRE PAR DATE #}
+
+                    <div class="revision-filtre-field">
+
+                        <label for="filtre-date">
+                            Date
+                        </label>
+
+                        <input type="date"
+                               name="date"
+                               id="filtre-date"
+                               value="{{ dateFiltre|default('') }}">
+
+                    </div>
+
+
+                    {# FILTRE PAR STATUT #}
+
+                    <div class="revision-filtre-field">
+
+                        <label for="filtre-statut">
+                            Statut
+                        </label>
+
+                        <select name="statut"
+                                id="filtre-statut">
+
+                            <option value="">
+                                Tous les statuts
+                            </option>
+
+                            {% for statut in ['Prévue', 'En cours', 'Terminée'] %}
+
+                                <option value="{{ statut }}"
+
+                                    {% if statutFiltre|default('') == statut %}
+                                        selected
+                                    {% endif %}>
+
+                                    {{ statut }}
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                {# BOUTONS DES FILTRES #}
+
+                <div class="revision-filtres-actions">
+
+                    <a href="{{ path('app_seance_index') }}"
+                       class="revision-reset-button">
+
+                        Réinitialiser
+
+                    </a>
+
+                    <button type="submit"
+                            class="revision-filtrer-button">
+
+                        Filtrer
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    {% endif %}
+
+
+    {# 7. RESUME DES SEANCES #}
+
+    <div class="matieres-summary">
+
+        <div>
+
+            <h2>Mes séances de révision</h2>
+
+            <p>Retrouve toutes tes séances et suis ta progression.</p>
+
+        </div>
+
+        <span class="matieres-count">
+
+            {{ seances|length }}
+
+            {{ seances|length > 1 ? 'séances' : 'séance' }}
+
+        </span>
+
+    </div>
+
+
+    {# 8. LISTE DES SEANCES #}
+
+    <div class="matieres-grid">
+
+        {% for seance in seances %}
+
+            {# CALCUL DE LA PROGRESSION #}
+
+            {% set total = seance.taches|length %}
+
+            {% set terminees = 0 %}
+
+            {% for tache in seance.taches %}
+
+                {% if tache.terminee %}
+
+                    {% set terminees = terminees + 1 %}
+
+                {% endif %}
+
+            {% endfor %}
+
+            {% set progression = total > 0
+                ? (terminees / total * 100)|round(0, 'floor')
+                : 0
+            %}
+
+
+            <article class="matiere-card
+                            matiere-color-{{ loop.index0 % 4 }}
+                            {{ seance.statut == 'Terminée' ? 'revision-card-terminee' : '' }}">
+
+                {# ICONE ET STATUT #}
+
+                <div class="matiere-card-top">
+
+                    <div class="matiere-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+
+                            <rect x="3" y="5"
+                                  width="18" height="16"
+                                  rx="3"/>
+
+                            <path d="M7 3 V7
+                                     M17 3 V7
+                                     M3 10 H21"/>
+
+                            {% if seance.statut == 'Terminée' %}
+
+                                <path d="m8 15 3 3 5-5"/>
+
+                            {% else %}
+
+                                <path d="M8 14 H10
+                                         M14 14 H16
+                                         M8 17 H10"/>
+
+                            {% endif %}
+
+                        </svg>
+
+                    </div>
+
+
+                    {# LES TROIS STATUTS #}
+
+                    {% if seance.statut == 'Terminée' %}
+
+                        <span class="revision-terminee">
+                            ✓ Terminée
+                        </span>
+
+                    {% elseif seance.statut == 'En cours' %}
+
+                        <span class="revision-encours">
+                            En cours
+                        </span>
+
+                    {% else %}
+
+                        <span class="revision-prevue">
+                            Prévue
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                {# INFORMATIONS DE LA SEANCE #}
+
+                <h3>{{ seance.matiere.nom }}</h3>
+
+                <div class="revision-details">
+
+                    {# DATE #}
+
+                    <p>
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7"
+                             aria-hidden="true">
+
+                            <rect x="3" y="5"
+                                  width="18" height="16"
+                                  rx="3"/>
+
+                            <path d="M7 3 V7
+                                     M17 3 V7
+                                     M3 10 H21"/>
+
+                        </svg>
+
+                        {{ seance.date|date('d/m/Y') }}
+
+                    </p>
+
+
+                    {# HEURE DE DEBUT ET DE FIN #}
+
+                    <p>
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7"
+                             stroke-linecap="round"
+                             aria-hidden="true">
+
+                            <circle cx="12" cy="12" r="9"/>
+
+                            <path d="M12 7 V12 L16 14"/>
+
+                        </svg>
+
+                        {% if seance.heureDebut is not null %}
+
+                            {% set debut = date(
+                                seance.date|date('Y-m-d')
+                                ~ ' '
+                                ~ seance.heureDebut|date('H:i:s')
+                            ) %}
+
+                            {% set fin = debut|date_modify(
+                                '+' ~ seance.duree ~ ' minutes'
+                            ) %}
+
+                            De {{ debut|date('H:i') }}
+                            à {{ fin|date('H:i') }}
+
+                            {% if fin|date('Y-m-d') != debut|date('Y-m-d') %}
+
+                                ({{ fin|date('d/m/Y') }})
+
+                            {% endif %}
+
+                        {% else %}
+
+                            Heure non renseignée
+
+                        {% endif %}
+
+                    </p>
+
+
+                    {# DUREE CALCULEE #}
+
+                    <p>
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7"
+                             stroke-linecap="round"
+                             aria-hidden="true">
+
+                            <circle cx="12" cy="12" r="8"/>
+
+                            <path d="M12 8 V12 L15 14
+                                     M9 2 H15
+                                     M12 2 V4"/>
+
+                        </svg>
+
+                        Durée :
+
+                        {% if seance.duree >= 60 %}
+
+                            {{ seance.duree // 60 }} h
+
+                        {% endif %}
+
+                        {% if seance.duree % 60 > 0 or seance.duree < 60 %}
+
+                            {{ seance.duree % 60 }} min
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+
+                {# 9. CHECKLIST DES TACHES #}
+
+                <section class="revision-taches">
+
+                    <h4>Mes tâches de révision</h4>
+
+                    {% for tache in seance.taches %}
+
+                        <div class="revision-task">
+
+                            {# COCHER / DECOCHER #}
+
+                            <form method="post"
+                                  action="{{ path('app_tache_cocher', {
+                                      'id': tache.id
+                                  }) }}"
+                                  data-turbo="false">
+
+                                <input type="hidden"
+                                       name="_token"
+                                       value="{{ csrf_token('cocher' ~ tache.id) }}">
+
+                                <label>
+
+                                    <input type="checkbox"
+
+                                           {% if tache.terminee %}
+                                               checked
+                                           {% endif %}
+
+                                           {% if seance.statut == 'Terminée' %}
+                                               disabled
+                                           {% endif %}
+
+                                           onchange="this.form.submit()">
+
+                                    <span class="{{ tache.terminee
+                                        ? 'revision-task-done'
+                                        : ''
+                                    }}">
+
+                                        {{ tache.description }}
+
+                                    </span>
+
+                                </label>
+
+                            </form>
+
+
+                            {# SUPPRIMER UNE TACHE #}
+
+                            {% if seance.statut != 'Terminée' %}
+
+                                <form method="post"
+                                      action="{{ path('app_tache_delete', {
+                                          'id': tache.id
+                                      }) }}"
+                                      data-turbo="false"
+                                      onsubmit="return confirm('Supprimer cette tâche ?');">
+
+                                    <input type="hidden"
+                                           name="_token"
+                                           value="{{ csrf_token('delete' ~ tache.id) }}">
+
+                                    <button type="submit"
+                                            class="revision-task-delete"
+                                            title="Supprimer la tâche"
+                                            aria-label="Supprimer la tâche">
+
+                                        ×
+
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% else %}
+
+                        <p class="revision-no-task">
+
+                            Aucune tâche pour le moment.
+                            Organise tes objectifs de révision.
+
+                        </p>
+
+                    {% endfor %}
+
+
+                    {# AJOUTER UNE TACHE APRES PLANIFICATION #}
+
+                    {% if seance.statut != 'Terminée' %}
+
+                        <a href="{{ path('app_tache_new', {
+                            'id': seance.id
+                        }) }}"
+                           class="revision-task-add">
+
+                            + Ajouter une tâche
+
+                        </a>
+
+                    {% endif %}
+
+                </section>
+
+
+                {# 10. BARRE DE PROGRESSION #}
+
+                <div class="revision-progress">
+
+                    <div class="revision-progress-label">
+
+                        <span>
+
+                            {{ terminees }}/{{ total }}
+                            tâches terminées
+
+                        </span>
+
+                        <strong>
+
+                            {{ progression }} %
+
+                        </strong>
+
+                    </div>
+
+                    <div class="revision-progress-track"
+                         role="progressbar"
+                         aria-label="Progression de la séance"
+                         aria-valuemin="0"
+                         aria-valuemax="100"
+                         aria-valuenow="{{ progression }}">
+
+                        <div class="revision-progress-fill"
+                             style="width: {{ progression }}%">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {# MESSAGE DE FELICITATION #}
+
+                {% if seance.statut == 'Terminée' and total > 0 and terminees == total %}
+
+                    <div class="revision-bravo">
+
+                        ✓ Bravo ! Toutes tes tâches sont terminées ♡
+
+                    </div>
+
+                {% endif %}
+
+
+                {# 11. ACTIONS #}
+
+                <div class="matiere-actions">
+
+                    {# MODIFIER SI NON TERMINEE #}
+
+                    {% if seance.statut != 'Terminée' %}
+
+                        <a href="{{ path('app_seance_edit', {
+                            'id': seance.id
+                        }) }}#seance-form"
+                           class="matiere-edit-button">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.7"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <path d="M12 20 H21"/>
+
+                                <path d="M16.5 3.5
+                                         a2.1 2.1 0 0 1 3 3
+                                         L9 17
+                                         l-4 1 1-4 Z"/>
+
+                            </svg>
+
+                            Modifier
+
+                        </a>
+
+                    {% else %}
+
+                        {# SEANCE VERROUILLEE #}
+
+                        <span class="revision-verrouillee">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.7"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <rect x="5" y="10"
+                                      width="14" height="11"
+                                      rx="2"/>
+
+                                <path d="M8 10 V7
+                                         a4 4 0 0 1 8 0
+                                         V10"/>
+
+                                <path d="M12 14 V17"/>
+
+                            </svg>
+
+                            Verrouillée
+
+                        </span>
+
+                    {% endif %}
+
+
+                    {# SUPPRIMER LA SEANCE #}
+
+                    <form method="post"
+                          action="{{ path('app_seance_delete', {
+                              'id': seance.id
+                          }) }}"
+                          data-turbo="false"
+                          onsubmit="return confirm('Supprimer cette séance et toutes ses tâches ?');">
+
+                        <input type="hidden"
+                               name="_token"
+                               value="{{ csrf_token('delete' ~ seance.id) }}">
+
+                        <button type="submit"
+                                class="matiere-delete-button"
+                                title="Supprimer"
+                                aria-label="Supprimer la séance">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.7"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <path d="M3 6 H21"/>
+
+                                <path d="M8 6 V3 H16 V6"/>
+
+                                <path d="M5 6
+                                         L6 21 H18 L19 6"/>
+
+                                <path d="M10 10 V17
+                                         M14 10 V17"/>
+
+                            </svg>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+        {% else %}
+
+
+            {# 12. AUCUNE SEANCE OU AUCUN RESULTAT #}
+
+            <div class="matieres-empty">
+
+                <div class="matieres-empty-illustration">
+
+                    <svg viewBox="0 0 120 120"
+                         aria-hidden="true">
+
+                        <circle cx="60" cy="60"
+                                r="52"
+                                fill="#F3EDF9"/>
+
+                        <rect x="23" y="25"
+                              width="75" height="75"
+                              rx="10" fill="#ECE3F8"/>
+
+                        <rect x="23" y="25"
+                              width="75" height="23"
+                              rx="7" fill="#B59BDB"/>
+
+                        <path d="M40 18 V35
+                                 M80 18 V35"
+                              stroke="#805FC2"
+                              stroke-width="5"
+                              stroke-linecap="round"/>
+
+                        <path d="M35 60 H83
+                                 M35 72 H75"
+                              stroke="#C8B6E4"
+                              stroke-width="4"
+                              stroke-linecap="round"/>
+
+                        <circle cx="90" cy="90"
+                                r="17"
+                                fill="#805FC2"/>
+
+                        <path d="M90 82 V98
+                                 M82 90 H98"
+                              stroke="white"
+                              stroke-width="3"
+                              stroke-linecap="round"/>
+
+                    </svg>
+
+                </div>
+
+
+                {# VERIFIER SI DES FILTRES SONT ACTIFS #}
+
+                {% if matiereFiltre|default('') != ''
+                    or dateFiltre|default('') != ''
+                    or statutFiltre|default('') != '' %}
+
+                    <h3>Aucune séance trouvée</h3>
+
+                    <p>
+                        Aucune séance ne correspond à tes critères.
+                        Essaie de modifier tes filtres.
+                    </p>
+
+                    <a href="{{ path('app_seance_index') }}"
+                       class="matiere-add-button">
+
+                        Réinitialiser les filtres
+
+                    </a>
+
+                {% else %}
+
+                    <h3>Ton planning t'attend !</h3>
+
+                    <p>
+                        Tu n'as pas encore ajouté de séance.
+                        Commence à organiser tes révisions
+                        dès maintenant.
+                    </p>
+
+                    {% if form is not defined or form is null %}
+
+                        <a href="{{ path('app_seance_new') }}#seance-form"
+                           class="matiere-add-button">
+
+                            + Ajouter ma première séance
+
+                        </a>
+
+                    {% endif %}
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    {# 13. CITATION MOTIVANTE #}
+
+    <div class="matieres-quote">
+
+        ✧ Every little step brings you closer
+        to your dreams. ♡
+
+    </div>
+
+</div>
+
+{% endblock %}

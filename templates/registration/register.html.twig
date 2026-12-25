@@ -1,0 +1,342 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+
+<div class="register-page">
+    <section class="register-layout">
+
+        {# Illustration #}
+
+        <div class="register-visual">
+
+            <span class="register-visual-label">
+                ✧ A NEW CHAPTER BEGINS
+            </span>
+
+            <div class="register-illustration">
+
+                <svg viewBox="0 0 320 300" role="img"
+                     aria-label="Livres et message de motivation">
+
+                    <ellipse cx="160" cy="150" rx="135" ry="130" fill="#EFD1DE"/>
+
+                    <g transform="rotate(-6 155 215)">
+
+                        <rect x="35" y="220" width="235" height="42" rx="8" fill="#A6BB98"/>
+                        <rect x="46" y="227" width="210" height="28" rx="4" fill="#FFFDF9"/>
+                        <path d="M60 235 H240 M60 242 H240 M60 249 H240" stroke="#DCD8D1" stroke-width="1.5"/>
+
+                        <rect x="58" y="177" width="220" height="40" rx="8" fill="#B59BDB"/>
+                        <rect x="69" y="184" width="195" height="26" rx="4" fill="#FFFDF9"/>
+                        <path d="M80 192 H251 M80 200 H251" stroke="#DCD8D1" stroke-width="1.5"/>
+
+                        <rect x="30" y="135" width="215" height="39" rx="8" fill="#DBA5BB"/>
+                        <rect x="40" y="142" width="190" height="25" rx="4" fill="#FFFDF9"/>
+                        <path d="M52 150 H218 M52 158 H218" stroke="#DCD8D1" stroke-width="1.5"/>
+
+                    </g>
+
+                    <g transform="rotate(10 210 105)">
+
+                        <rect x="150" y="45" width="125" height="125" rx="8" fill="#FAEDCA"/>
+                        <rect x="185" y="35" width="55" height="18" rx="4" fill="#C8B1E5"/>
+
+                        <text x="212" y="85" text-anchor="middle" font-size="17" fill="#80612D">
+                            Your future
+                        </text>
+
+                        <text x="212" y="110" text-anchor="middle" font-size="17" font-weight="bold" fill="#80612D">
+                            starts here.
+                        </text>
+
+                        <path d="M212 150 C170 125 200 119 212 135 C227 119 250 130 212 150" fill="#DBA5BB"/>
+
+                    </g>
+
+                    <path d="M67 130 Q20 90 30 65 Q72 68 67 130 M67 130 Q52 65 90 55 Q115 94 67 130" fill="#92AD83"/>
+
+                    <path d="M67 145 V85" stroke="#789669" stroke-width="3" stroke-linecap="round"/>
+
+                    <path class="register-star" d="M65 15 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 Z" fill="#A98ACD"/>
+
+                    <path class="register-star" d="M295 75 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 Z" fill="#A98ACD"/>
+
+                    <path class="register-star" d="M293 205 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 Z" fill="#C4A36D"/>
+
+                    <circle cx="20" cy="175" r="6" fill="#BA9CDA"/>
+                    <circle cx="125" cy="30" r="5" fill="#D8A4B9"/>
+
+                </svg>
+
+            </div>
+
+            <h2>Une nouvelle aventure commence ici.</h2>
+
+            <p class="register-visual-description">
+                Construis ton avenir, une séance à la fois.
+            </p>
+
+            <span class="register-quote">
+                Believe in yourself. ♡
+            </span>
+
+        </div>
+
+
+        {# Formulaire d'inscription #}
+
+        <div class="register-form-panel">
+
+            <span class="register-welcome">
+                ✧ TON AVENTURE COMMENCE
+            </span>
+
+            <h1>Bienvenue !</h1>
+
+            <p class="register-description">
+                Crée ton compte et commence à organiser tes études.
+            </p>
+
+            {{ form_start(registrationForm, {
+                'attr': {
+                    'novalidate': 'novalidate',
+                    'class': 'auth-form register-form',
+                    'data-turbo': 'false'
+                }
+            }) }}
+
+            {{ form_errors(registrationForm) }}
+
+
+            {# Nom et prénom #}
+
+            <div class="form-grid">
+
+                {{ form_row(registrationForm.nom, {
+                    'attr': {
+                        'placeholder': 'Ton nom',
+                        'autocomplete': 'family-name'
+                    }
+                }) }}
+
+                {{ form_row(registrationForm.prenom, {
+                    'attr': {
+                        'placeholder': 'Ton prénom',
+                        'autocomplete': 'given-name'
+                    }
+                }) }}
+
+            </div>
+
+
+            {# Email #}
+
+            <div class="register-field">
+
+                {{ form_label(registrationForm.email) }}
+
+                <div class="register-input-wrapper">
+
+                    <svg class="register-input-icon" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.7"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <rect x="3" y="5" width="18" height="14" rx="3"/>
+                        <path d="m3 7 9 6 9-6"/>
+
+                    </svg>
+
+                    {{ form_widget(registrationForm.email, {
+                        'attr': {
+                            'placeholder': 'exemple@email.com',
+                            'autocomplete': 'email'
+                        }
+                    }) }}
+
+                </div>
+
+                {{ form_errors(registrationForm.email) }}
+
+            </div>
+
+
+            {# Etablissement #}
+
+            <div class="register-field">
+
+                {{ form_label(registrationForm.etablissement) }}
+
+                <div class="register-input-wrapper">
+
+                    <svg class="register-input-icon" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.7"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M2 10 L12 5 L22 10 L12 15 Z"/>
+                        <path d="M6 12 V17 Q12 21 18 17 V12"/>
+                        <path d="M22 10 V16"/>
+
+                    </svg>
+
+                    {{ form_widget(registrationForm.etablissement, {
+                        'attr': {
+                            'placeholder': 'Ton établissement',
+                            'autocomplete': 'organization'
+                        }
+                    }) }}
+
+                </div>
+
+                {{ form_errors(registrationForm.etablissement) }}
+
+            </div>
+
+
+            {# Téléphone #}
+
+            <div class="register-field">
+
+                {{ form_label(registrationForm.telephone) }}
+
+                <div class="register-input-wrapper">
+
+                    <svg class="register-input-icon" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.7"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M7 3 H4 Q2 3 3 7 Q6 18 17 21 Q21 22 21 19 V16 L16 13 L13 16 Q9 14 8 10 L11 7 Z"/>
+
+                    </svg>
+
+                    {{ form_widget(registrationForm.telephone, {
+                        'attr': {
+                            'placeholder': 'Ton numéro de téléphone',
+                            'autocomplete': 'tel'
+                        }
+                    }) }}
+
+                </div>
+
+                {{ form_errors(registrationForm.telephone) }}
+
+            </div>
+
+
+            {# Mot de passe #}
+
+            {{ form_errors(registrationForm.plainPassword) }}
+
+            <div class="register-field">
+
+                {{ form_label(registrationForm.plainPassword.first) }}
+
+                <div class="password-container register-input-wrapper">
+
+                    <svg class="register-input-icon" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.7"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <rect x="5" y="10" width="14" height="11" rx="3"/>
+                        <path d="M8 10 V7 a4 4 0 0 1 8 0 v3"/>
+                        <path d="M12 14 v3"/>
+
+                    </svg>
+
+                    {{ form_widget(registrationForm.plainPassword.first, {
+                        'attr': {
+                            'placeholder': 'Ton mot de passe',
+                            'autocomplete': 'new-password'
+                        }
+                    }) }}
+
+                    <button type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('{{ registrationForm.plainPassword.first.vars.id }}', this)"
+                            aria-label="Afficher le mot de passe"
+                            aria-pressed="false">
+                        👁
+                    </button>
+
+                </div>
+
+                {{ form_errors(registrationForm.plainPassword.first) }}
+
+                <small class="register-password-help">
+                    Au moins 8 caractères, une majuscule,
+                    une minuscule, un chiffre et un caractère
+                    spécial, sans espace.
+                </small>
+
+            </div>
+
+
+
+            <div class="register-field">
+
+                {{ form_label(registrationForm.plainPassword.second) }}
+
+                <div class="password-container register-input-wrapper">
+
+                    <svg class="register-input-icon" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.7"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <rect x="5" y="10" width="14" height="11" rx="3"/>
+                        <path d="M8 10 V7 a4 4 0 0 1 8 0 v3"/>
+                        <path d="M12 14 v3"/>
+
+                    </svg>
+
+                    {{ form_widget(registrationForm.plainPassword.second, {
+                        'attr': {
+                            'placeholder': 'Confirme ton mot de passe',
+                            'autocomplete': 'new-password'
+                        }
+                    }) }}
+
+                    <button type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('{{ registrationForm.plainPassword.second.vars.id }}', this)"
+                            aria-label="Afficher le mot de passe"
+                            aria-pressed="false">
+                        👁
+                    </button>
+
+                </div>
+
+                {{ form_errors(registrationForm.plainPassword.second) }}
+
+            </div>
+
+
+            <p class="register-required-note">
+                * Champs obligatoires
+            </p>
+
+            <button type="submit" class="btn-primary register-submit">
+                Créer mon compte
+                <span aria-hidden="true">→</span>
+            </button>
+
+            {{ form_end(registrationForm) }}
+
+
+            <p class="register-login-link">
+                Tu as déjà un compte ?
+                <a href="{{ path('app_login') }}">Se connecter</a>
+            </p>
+
+        </div>
+
+    </section>
+</div>
+
+{% endblock %}

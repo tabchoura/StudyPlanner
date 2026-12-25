@@ -1,0 +1,75 @@
+{% extends 'student_layout.html.twig' %}
+
+{% block title %}Ajouter une tâche{% endblock %}
+
+{% block student_content %}
+
+<div class="matieres-page">
+
+    <div class="dashboard-heading">
+        <div>
+            <h1>Ajouter une tâche</h1>
+            <p>Organise les objectifs de ta séance de révision.</p>
+        </div>
+    </div>
+
+    <section class="matiere-form-section">
+
+        <div class="matiere-form-heading">
+            <h2>Nouvelle tâche</h2>
+
+            <p>
+                Matière : {{ seance.matiere.nom }}
+                <br>
+                Date : {{ seance.date|date('d/m/Y') }}
+            </p>
+        </div>
+
+        {{ form_start(form, {
+            'attr': {
+                'class': 'auth-form matiere-form',
+                'novalidate': 'novalidate',
+                'data-turbo': 'false'
+            }
+        }) }}
+
+            {{ form_errors(form) }}
+
+            <div class="matiere-form-field">
+
+                {{ form_label(form.description, 'Description de la tâche') }}
+
+                {{ form_widget(form.description, {
+                    'attr': {
+                        'placeholder': 'Ex : Réviser le chapitre 1'
+                    }
+                }) }}
+
+                {{ form_errors(form.description) }}
+
+                <p class="matiere-form-help">
+                    Indique le travail que tu souhaites réaliser.
+                </p>
+
+            </div>
+
+            <div class="matiere-form-actions">
+
+                <a href="{{ path('app_seance_index') }}"
+                   class="matiere-cancel-button">
+                    Annuler
+                </a>
+
+                <button type="submit" class="matiere-save-button">
+                    Ajouter la tâche
+                </button>
+
+            </div>
+
+        {{ form_end(form) }}
+
+    </section>
+
+</div>
+
+{% endblock %}

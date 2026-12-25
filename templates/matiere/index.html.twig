@@ -1,0 +1,302 @@
+{% extends 'student_layout.html.twig' %}
+
+{% block title %}Mes matières | StudyPlanner{% endblock %}
+
+{% block student_content %}
+
+<div class="matieres-page">
+
+    {# En-tête #}
+    <div class="dashboard-heading">
+        <span class="dashboard-label">
+            ✧ MON ESPACE ÉTUDIANT
+        </span>
+        <span class="dashboard-date">
+            {{ "now"|date("d/m/Y") }}
+        </span>
+    </div>
+
+    {# Bannière #}
+    <section class="matieres-banner">
+        <div class="matieres-banner-text">
+            <h1>Mes matières</h1>
+            <p>Organise tes matières et avance sereinement vers tes objectifs.</p>
+
+            <a href="{{ path('app_matiere_new') }}#matiere-form"
+               class="matiere-add-button">
+                + Ajouter une matière
+            </a>
+        </div>
+
+        <div class="matieres-banner-illustration">
+            <svg viewBox="0 0 220 180" aria-hidden="true">
+
+                <circle cx="110" cy="90" r="80" fill="#DFD1F0"/>
+
+                <g transform="rotate(-8 100 100)">
+                    <rect x="40" y="25" width="105" height="130" rx="8" fill="#B59BDB"/>
+                    <rect x="48" y="25" width="100" height="125" rx="8" fill="#FFFDF9"/>
+                    <rect x="65" y="45" width="65" height="25" rx="5" fill="#ECE3F8"/>
+
+                    <text x="98" y="61" text-anchor="middle" font-size="12" fill="#674995">
+                        My subjects
+                    </text>
+
+                    {% for i in 0..3 %}
+                        <circle cx="70" cy="{{ 85 + i * 14 }}" r="3" fill="#B59BDB"/>
+                        <line x1="80" y1="{{ 85 + i * 14 }}"
+                              x2="130" y2="{{ 85 + i * 14 }}"
+                              stroke="#D7CCE8" stroke-width="4" stroke-linecap="round"/>
+                    {% endfor %}
+                </g>
+
+                <g transform="rotate(12 160 120)">
+                    <rect x="133" y="85" width="65" height="65" rx="5" fill="#FAEDCA"/>
+
+                    <text x="165" y="110" text-anchor="middle" font-size="11" fill="#80612D">Keep</text>
+                    <text x="165" y="125" text-anchor="middle" font-size="12" fill="#80612D">going!</text>
+                    <text x="165" y="140" text-anchor="middle" font-size="15" fill="#DBA4AD">♡</text>
+                </g>
+
+                <path d="M180 15 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 Z"
+                      fill="#AA8BD4"/>
+            </svg>
+        </div>
+    </section>
+
+    {% for message in app.flashes('success') %}
+        <div class="flash-success" role="status">
+            ✓ {{ message }}
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('error') %}
+        <div class="flash-error" role="alert">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    {% if form is defined and form is not null %}
+
+        {% set isEdit = editMode|default(false) %}
+
+        <section class="matiere-form-section" id="matiere-form">
+
+            <div class="matiere-form-heading">
+                <div class="matiere-form-icon">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.7" stroke-linecap="round"
+                         stroke-linejoin="round" aria-hidden="true">
+
+                        {% if isEdit %}
+                            <path d="M12 20 H21"/>
+                            <path d="M16.5 3.5 a2.1 2.1 0 0 1 3 3 L9 17 l-4 1 1-4 Z"/>
+                        {% else %}
+                            <rect x="4" y="3" width="16" height="18" rx="3"/>
+                            <path d="M12 8 V16 M8 12 H16"/>
+                        {% endif %}
+
+                    </svg>
+                </div>
+
+                <div>
+                    {% if isEdit %}
+                        <h2>Modifier la matière</h2>
+                        <p>Mets à jour les informations de ta matière.</p>
+                    {% else %}
+                        <h2>Ajouter une matière</h2>
+                        <p>Une nouvelle étape dans ton organisation.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            {{ form_start(form, {
+                'attr': {
+                    'class': 'auth-form matiere-form',
+                    'novalidate': 'novalidate',
+                    'data-turbo': 'false'
+                }
+            }) }}
+
+                {{ form_errors(form) }}
+
+                <div class="matiere-form-grid">
+
+                    <div class="matiere-form-field">
+                        {{ form_label(form.nom) }}
+                        {{ form_widget(form.nom) }}
+                        {{ form_errors(form.nom) }}
+                    </div>
+
+                    <div class="matiere-form-field">
+                        {{ form_label(form.coefficient) }}
+                        {{ form_widget(form.coefficient) }}
+                        {{ form_errors(form.coefficient) }}
+                    </div>
+
+                </div>
+
+                <small class="matiere-form-help">
+                    Le coefficient doit être supérieur à 0.
+                </small>
+
+                <div class="matiere-form-actions">
+
+                    <a href="{{ path('app_matiere_index') }}"
+                       class="matiere-cancel-button" data-turbo="false">
+                        Annuler
+                    </a>
+
+                    <button type="submit" class="matiere-save-button">
+                        {% if isEdit %}
+                            Enregistrer les modifications
+                        {% else %}
+                            + Ajouter la matière
+                        {% endif %}
+                    </button>
+
+                </div>
+
+            {{ form_end(form) }}
+
+        </section>
+
+    {% endif %}
+
+    <div class="matieres-summary">
+        <div>
+            <h2>Ma liste de matières</h2>
+            <p>Retrouve toutes tes matières ici.</p>
+        </div>
+
+        <span class="matieres-count">
+            {{ matieres|length }}
+            {{ matieres|length > 1 ? 'matières' : 'matière' }}
+        </span>
+    </div>
+
+    {# Liste des matières #}
+    <div class="matieres-grid">
+
+        {% for matiere in matieres %}
+
+            <article class="matiere-card matiere-color-{{ loop.index0 % 4 }}">
+
+                <div class="matiere-card-top">
+                    <div class="matiere-icon">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.7" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true">
+
+                            <path d="M12 5 Q7 2 3 5 V19 Q7 16 12 19 Q17 16 21 19 V5 Q17 2 12 5 Z"/>
+                            <path d="M12 5 V19"/>
+
+                        </svg>
+                    </div>
+
+                    <span class="matiere-coefficient">
+                        Coef. {{ matiere.coefficient }}
+                    </span>
+                </div>
+
+                <h3>{{ matiere.nom }}</h3>
+                <p>Matière de mon programme</p>
+
+                <div class="matiere-actions">
+
+                    {# Modifier #}
+                    <a href="{{ path('app_matiere_edit', {'id': matiere.id}) }}#matiere-form"
+                       class="matiere-edit-button">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.7" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true">
+
+                            <path d="M12 20 H21"/>
+                            <path d="M16.5 3.5 a2.1 2.1 0 0 1 3 3 L9 17 l-4 1 1-4 Z"/>
+
+                        </svg>
+
+                        Modifier
+                    </a>
+
+                    {# Supprimer #}
+                    <form method="post"
+                          action="{{ path('app_matiere_delete', {'id': matiere.id}) }}"
+                          data-turbo="false"
+                          onsubmit="return confirm('Voulez-vous vraiment supprimer cette matière ?');">
+
+                        <input type="hidden" name="_token"
+                               value="{{ csrf_token('delete' ~ matiere.id) }}">
+
+                        <button type="submit" class="matiere-delete-button"
+                                title="Supprimer la matière" aria-label="Supprimer la matière">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.7" stroke-linecap="round"
+                                 stroke-linejoin="round" aria-hidden="true">
+
+                                <path d="M3 6 H21"/>
+                                <path d="M8 6 V3 H16 V6"/>
+                                <path d="M5 6 L6 21 H18 L19 6"/>
+                                <path d="M10 10 V17 M14 10 V17"/>
+
+                            </svg>
+                        </button>
+                    </form>
+
+                </div>
+            </article>
+
+        {% else %}
+
+            {# Si aucune matière n'existe #}
+            <div class="matieres-empty">
+
+                <div class="matieres-empty-illustration">
+                    <svg viewBox="0 0 120 120" aria-hidden="true">
+
+                        <circle cx="60" cy="60" r="52" fill="#F3EDF9"/>
+                        <rect x="30" y="25" width="60" height="75" rx="8" fill="#B59BDB"/>
+                        <rect x="37" y="25" width="56" height="70" rx="7" fill="#FFFDF9"/>
+
+                        <path d="M50 45 H80 M50 55 H80 M50 65 H70"
+                              stroke="#C8B6E4" stroke-width="4" stroke-linecap="round"/>
+
+                        <circle cx="90" cy="85" r="17" fill="#805FC2"/>
+
+                        <path d="M90 77 V93 M82 85 H98"
+                              stroke="white" stroke-width="3" stroke-linecap="round"/>
+
+                    </svg>
+                </div>
+
+                <h3>Une nouvelle page commence !</h3>
+
+                <p>
+                    Tu n'as pas encore ajouté de matière.
+                    Commence à construire ton programme de révision dès maintenant.
+                </p>
+
+                {% if form is not defined or form is null %}
+                    <a href="{{ path('app_matiere_new') }}#matiere-form"
+                       class="matiere-add-button">
+                        + Ajouter ma première matière
+                    </a>
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="matieres-quote">
+        ✧ Every little step brings you closer to your dreams. ♡
+    </div>
+
+</div>
+
+{% endblock %}
